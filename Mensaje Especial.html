@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)https://fumifathy.github.io/flores-youlove-rk6ui/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://fumifathy.github.io/flores-youlove-rk6ui/img/flowers.png" type="image/x-icon">
+    <title>Mensaje Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* Efecto de espacio con puntos blancos */
+        .space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 1000px;
+            z-index: 10;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: yellow;
+            text-shadow: 0 0 10px yellow, 0 0 20px yellow;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 2s, transform 2s;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .message {
+            font-size: 2rem;
+            margin: 30px 0;
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 2s, transform 2s;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .message.red {
+            color: yellow;
+            text-shadow: 0 0 10px yellow, 0 0 20px yellow;
+        }
+        
+        .button {
+            margin-top: 50px;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+        
+        .button.visible {
+            opacity: 1;
+        }
+        
+        .btn {
+            background: transparent;
+            border: 2px solid #9900ff;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            color: #9500ff;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+            transform: scale(1.05);
+        }
+        
+        .hacker-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hacker-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background-color: #a6c91a;
+            animation: blink 0.8s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+<style>[_nghost-ng-c2697620354]{font-family:Open Sans,sans-serif;color:#121212}</style><link type="text/css" rel="stylesheet" href="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/css/mcafee_fonts.css"></head>
+<body>
+    <div class="space" id="space"><div class="particle" style="width: 1.10493px; height: 1.10493px; left: 30.4639%; animation-duration: 14.5972s; animation-delay: 4.2395s;"></div><div class="particle" style="width: 1.46346px; height: 1.46346px; left: 32.9541%; animation-duration: 13.955s; animation-delay: 2.12315s;"></div><div class="particle" style="width: 1.49009px; height: 1.49009px; left: 62.8077%; animation-duration: 13.7364s; animation-delay: 4.56943s;"></div><div class="particle" style="width: 2.60228px; height: 2.60228px; left: 25.1822%; animation-duration: 13.3734s; animation-delay: 1.94038s;"></div><div class="particle" style="width: 1.78185px; height: 1.78185px; left: 37.7843%; animation-duration: 14.6684s; animation-delay: 1.0146s;"></div><div class="particle" style="width: 2.72897px; height: 2.72897px; left: 78.0945%; animation-duration: 13.7799s; animation-delay: 2.06941s;"></div><div class="particle" style="width: 2.30685px; height: 2.30685px; left: 47.7218%; animation-duration: 14.9184s; animation-delay: 1.46372s;"></div><div class="particle" style="width: 1.8211px; height: 1.8211px; left: 22.7166%; animation-duration: 12.0158s; animation-delay: 1.30892s;"></div><div class="particle" style="width: 1.96194px; height: 1.96194px; left: 1.69013%; animation-duration: 14.9804s; animation-delay: 2.00129s;"></div><div class="particle" style="width: 2.20114px; height: 2.20114px; left: 3.31013%; animation-duration: 14.926s; animation-delay: 3.92746s;"></div><div class="particle" style="width: 1.20752px; height: 1.20752px; left: 75.3522%; animation-duration: 9.99345s; animation-delay: 3.27487s;"></div><div class="particle" style="width: 1.55856px; height: 1.55856px; left: 12.727%; animation-duration: 9.69468s; animation-delay: 0.618793s;"></div><div class="particle" style="width: 1.52874px; height: 1.52874px; left: 19.6664%; animation-duration: 10.569s; animation-delay: 3.26435s;"></div><div class="particle" style="width: 2.80854px; height: 2.80854px; left: 93.0369%; animation-duration: 10.2385s; animation-delay: 2.03491s;"></div><div class="particle" style="width: 2.54061px; height: 2.54061px; left: 90.2269%; animation-duration: 11.6096s; animation-delay: 4.7311s;"></div><div class="particle" style="width: 1.39084px; height: 1.39084px; left: 77.359%; animation-duration: 11.952s; animation-delay: 1.42939s;"></div><div class="particle" style="width: 1.7981px; height: 1.7981px; left: 42.9512%; animation-duration: 12.8404s; animation-delay: 2.5311s;"></div><div class="particle" style="width: 2.94506px; height: 2.94506px; left: 66.2846%; animation-duration: 14.5993s; animation-delay: 4.14152s;"></div><div class="particle" style="width: 1.60026px; height: 1.60026px; left: 18.1645%; animation-duration: 9.35717s; animation-delay: 1.64291s;"></div><div class="particle" style="width: 2.164px; height: 2.164px; left: 1.38755%; animation-duration: 7.76058s; animation-delay: 3.32292s;"></div><div class="particle" style="width: 1.13342px; height: 1.13342px; left: 32.8516%; animation-duration: 11.7212s; animation-delay: 3.48201s;"></div><div class="particle" style="width: 2.59688px; height: 2.59688px; left: 24.0053%; animation-duration: 11.9588s; animation-delay: 3.59934s;"></div><div class="particle" style="width: 1.19069px; height: 1.19069px; left: 37.5802%; animation-duration: 13.9645s; animation-delay: 1.54507s;"></div><div class="particle" style="width: 2.24694px; height: 2.24694px; left: 18.339%; animation-duration: 14.036s; animation-delay: 1.59054s;"></div><div class="particle" style="width: 2.77791px; height: 2.77791px; left: 16.8431%; animation-duration: 8.52765s; animation-delay: 3.31168s;"></div><div class="particle" style="width: 1.74562px; height: 1.74562px; left: 81.1062%; animation-duration: 8.86366s; animation-delay: 1.49968s;"></div><div class="particle" style="width: 2.40416px; height: 2.40416px; left: 17.8119%; animation-duration: 11.8754s; animation-delay: 3.57706s;"></div><div class="particle" style="width: 2.12739px; height: 2.12739px; left: 92.0042%; animation-duration: 6.53426s; animation-delay: 2.62521s;"></div><div class="particle" style="width: 2.61322px; height: 2.61322px; left: 38.8658%; animation-duration: 13.2337s; animation-delay: 2.85438s;"></div><div class="particle" style="width: 1.01028px; height: 1.01028px; left: 99.2513%; animation-duration: 14.086s; animation-delay: 0.165363s;"></div><div class="particle" style="width: 1.03855px; height: 1.03855px; left: 47.854%; animation-duration: 10.8912s; animation-delay: 4.52604s;"></div><div class="particle" style="width: 2.39893px; height: 2.39893px; left: 16.8175%; animation-duration: 13.5436s; animation-delay: 4.80914s;"></div><div class="particle" style="width: 1.11829px; height: 1.11829px; left: 47.8203%; animation-duration: 7.37335s; animation-delay: 0.0381626s;"></div><div class="particle" style="width: 1.54385px; height: 1.54385px; left: 75.0624%; animation-duration: 10.7211s; animation-delay: 4.18027s;"></div><div class="particle" style="width: 2.46185px; height: 2.46185px; left: 57.0421%; animation-duration: 13.7262s; animation-delay: 2.50951s;"></div><div class="particle" style="width: 1.53109px; height: 1.53109px; left: 91.3233%; animation-duration: 13.4819s; animation-delay: 2.03146s;"></div><div class="particle" style="width: 1.73713px; height: 1.73713px; left: 85.422%; animation-duration: 10.5168s; animation-delay: 2.65058s;"></div><div class="particle" style="width: 2.80744px; height: 2.80744px; left: 87.2678%; animation-duration: 7.31811s; animation-delay: 2.3032s;"></div><div class="particle" style="width: 1.45277px; height: 1.45277px; left: 25.8657%; animation-duration: 7.40798s; animation-delay: 3.77282s;"></div><div class="particle" style="width: 2.25879px; height: 2.25879px; left: 17.3119%; animation-duration: 14.1915s; animation-delay: 0.628728s;"></div><div class="particle" style="width: 2.08673px; height: 2.08673px; left: 6.86983%; animation-duration: 12.114s; animation-delay: 3.85897s;"></div><div class="particle" style="width: 2.97771px; height: 2.97771px; left: 73.1049%; animation-duration: 7.8451s; animation-delay: 2.05109s;"></div><div class="particle" style="width: 1.3931px; height: 1.3931px; left: 87.8369%; animation-duration: 8.1844s; animation-delay: 2.53596s;"></div><div class="particle" style="width: 2.06288px; height: 2.06288px; left: 74.5486%; animation-duration: 13.1513s; animation-delay: 3.22099s;"></div><div class="particle" style="width: 2.78498px; height: 2.78498px; left: 10.4428%; animation-duration: 12.6238s; animation-delay: 4.07472s;"></div><div class="particle" style="width: 2.51585px; height: 2.51585px; left: 2.5048%; animation-duration: 6.93468s; animation-delay: 0.90192s;"></div><div class="particle" style="width: 2.26078px; height: 2.26078px; left: 13.315%; animation-duration: 11.7013s; animation-delay: 1.5947s;"></div><div class="particle" style="width: 1.63658px; height: 1.63658px; left: 90.8825%; animation-duration: 7.54604s; animation-delay: 1.2984s;"></div><div class="particle" style="width: 1.23104px; height: 1.23104px; left: 22.3621%; animation-duration: 14.6633s; animation-delay: 3.11779s;"></div><div class="particle" style="width: 1.63368px; height: 1.63368px; left: 16.2459%; animation-duration: 12.0993s; animation-delay: 4.09705s;"></div><div class="particle" style="width: 1.34987px; height: 1.34987px; left: 11.0292%; animation-duration: 12.0029s; animation-delay: 4.91384s;"></div><div class="particle" style="width: 2.63624px; height: 2.63624px; left: 35.2793%; animation-duration: 12.8228s; animation-delay: 2.1671s;"></div><div class="particle" style="width: 1.12619px; height: 1.12619px; left: 59.3347%; animation-duration: 6.09781s; animation-delay: 4.59438s;"></div><div class="particle" style="width: 2.66548px; height: 2.66548px; left: 30.5402%; animation-duration: 6.99234s; animation-delay: 2.90618s;"></div><div class="particle" style="width: 1.39724px; height: 1.39724px; left: 49.5293%; animation-duration: 12.7262s; animation-delay: 0.437527s;"></div><div class="particle" style="width: 2.47419px; height: 2.47419px; left: 35.5611%; animation-duration: 6.84166s; animation-delay: 3.11177s;"></div><div class="particle" style="width: 2.45951px; height: 2.45951px; left: 59.3703%; animation-duration: 14.1669s; animation-delay: 1.30381s;"></div><div class="particle" style="width: 1.23072px; height: 1.23072px; left: 53.4669%; animation-duration: 6.43003s; animation-delay: 4.25539s;"></div></div>
+    
+    <div class="container">
+        <h1 class="title hacker-effect visible" id="title">FELIZ DÍA DE LAS FLORES AMARILLAS</h1>
+        <p class="message red visible" id="message1">nandy❤️</p>
+        <p class="message visible" id="message2">TENGO UN REGALO ESPECIAL PARA TI</p>
+        
+        <div class="button visible" id="button">
+            <button class="btn" onclick="location.href=&#39;FLORES PROTEGIDAS.html&#39;">
+                VER TU REGALO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Crear efecto de espacio con partículas
+        function createSpace() {
+            const space = document.getElementById('space');
+            
+            // Crear partículas
+            for (let i = 0; i < 100; i++) {
+                createParticle(space);
+            }
+            
+            // Continuar creando partículas
+            setInterval(() => {
+                createParticle(space);
+            }, 200);
+        }
+        
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Tamaño aleatorio entre 1 y 3px
+            const size = Math.random() * 2 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Posición aleatoria en X
+            particle.style.left = Math.random() * 100 + '%';
+            
+            // Duración aleatoria entre 5 y 15 segundos
+            const duration = Math.random() * 10 + 5;
+            particle.style.animationDuration = duration + 's';
+            
+            // Retraso aleatorio
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            
+            container.appendChild(particle);
+            
+            // Eliminar la partícula después de que termine la animación
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, duration * 1000 + 1000);
+        }
+        
+        // Mostrar elementos secuencialmente
+        function showElements() {
+            const title = document.getElementById('title');
+            const message1 = document.getElementById('message1');
+            const message2 = document.getElementById('message2');
+            const button = document.getElementById('button');
+            
+            setTimeout(() => {
+                title.classList.add('visible');
+            }, 1000);
+            
+            setTimeout(() => {
+                message1.classList.add('visible');
+            }, 3000);
+            
+            setTimeout(() => {
+                message2.classList.add('visible');
+            }, 6000);
+            
+            setTimeout(() => {
+                button.classList.add('visible');
+            }, 9000);
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            createSpace();
+            showElements();
+        };
+    </script>
+
+<div style="color-scheme: unset; forced-color-adjust: unset; mask: unset; math-depth: unset; position: absolute; position-anchor: unset; text-size-adjust: unset; appearance: unset; color: unset; font: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-start-end-radius: unset; border-start-start-radius: unset; bottom: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; column-rule: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cursor: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; float: unset; flood-color: unset; flood-opacity: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interpolate-size: unset; isolation: unset; left: 0px; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; marker: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; right: unset; rotate: unset; ruby-align: unset; ruby-position: unset; rx: unset; ry: unset; scale: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-indent: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; top: 0px; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset;"><div style="color-scheme: unset; forced-color-adjust: unset; mask: unset; math-depth: unset; position: absolute; position-anchor: unset; text-size-adjust: unset; appearance: unset; color: unset; font: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-start-end-radius: unset; border-start-start-radius: unset; bottom: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; column-rule: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cursor: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; float: unset; flood-color: unset; flood-opacity: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interpolate-size: unset; isolation: unset; left: 0px; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; marker: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; right: unset; rotate: unset; ruby-align: unset; ruby-position: unset; rx: unset; ry: unset; scale: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-indent: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; top: 0px; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset;"><template shadowrootmode="closed"><link rel="stylesheet" href="chrome-extension://gbefmodhlophhakmoecijeppjblibmie/contentscript.css"></template></div></div><div at-magnifier-wrapper=""><div class="at-theme-light"><div class="at-base notranslate" translate="no"><div class="EuwGd" style="top: 0px; left: 0px;"></div></div></div></div><span id="PING_CONTENT_DLS_POPUP" style="display: none;"></span><div style="background-color: transparent; border: none; bottom: 15px; display: block; margin: 0px; opacity: 1; padding: 0px; position: fixed; right: 15px; z-index: 2147483647;"><template shadowrootmode="closed"><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Thin.ttf") format("truetype");font-weight:100;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ThinItalic.ttf") format("truetype");font-weight:100;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLight.ttf") format("truetype");font-weight:200;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLightItalic.ttf") format("truetype");font-weight:200;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Light.ttf") format("truetype");font-weight:300;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-LightItalic.ttf") format("truetype");font-weight:300;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Italic.ttf") format("truetype");font-weight:400;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Medium.ttf") format("truetype");font-weight:500;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-MediumItalic.ttf") format("truetype");font-weight:500;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBoldItalic.ttf") format("truetype");font-weight:600;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Bold.ttf") format("truetype");font-weight:700;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBoldItalic.ttf") format("truetype");font-weight:800;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Black.ttf") format("truetype");font-weight:900;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BlackItalic.ttf") format("truetype");font-weight:900;font-style:italic}*{border:0;box-sizing:border-box;font:inherit;font-family:"McAfeePoppins",Helvetica,Arial;font-size:100%;margin:0;padding:0;vertical-align:baseline;outline:none}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}html,body{background-color:#f5f6fa;font-family:"McAfeePoppins",Helvetica,Arial;line-height:1;height:100%;width:100%}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:after,blockquote:before,q:after,q:before{content:"";content:none}table{border-collapse:collapse;border-spacing:0}b{font-weight:bold}img{display:block}.dls__container{align-items:center;display:flex;margin:0 auto;margin-top:50px;position:relative}.dls__popup__expanded{align-items:center;overflow:hidden;border-radius:100px;cursor:pointer;display:flex;left:0;padding:15px;position:absolute;height:95px;width:383px;background-color:#fff;transition:all .3s ease-in-out}.dls__popup__expanded .dls__icon{height:65px;width:73px}.content{margin-left:12px}.content .content__images{display:flex;align-items:center;width:250px}.content .content__images .seperator__line{margin-left:5px;margin-right:10px}.content .content__images #dls_close_icon{cursor:pointer;margin-left:auto;margin-right:0px}.content p{font-family:"McAfeePoppins",Helvetica,Arial;font-weight:"400";font-size:14px;line-height:20px;margin-top:8px;color:#4258ff;width:250px;cursor:pointer}.shield{overflow:hidden;box-shadow:0px 2px 4px 0px rgba(33,41,52,.12),0px -1px 2px 0px rgba(0,0,0,.08);align-items:center;border-radius:100px;bottom:0;display:flex;height:95px;justify-content:center;position:absolute;right:0;width:383px;transition:all .3s ease-in-out}.shield__circle{display:flex;justify-content:center;align-items:center;width:55px;height:55px;background-color:#c01818;transition:all .6s ease-in-out .2s;z-index:1;opacity:0}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/download_scan_popup.css.map*/</style><div class="dls__container">
+  <div class="shield" style="background: transparent; opacity: 0.1; display: none;">
+    <div class="shield__circle" style="opacity: 1;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_white.svg?secret=ho0pv1" x-mcsrc="" id="dls_ballon_icon" x-mcsrcparsed="true">
+    </div>
+    <div class="dls__popup__expanded" style="opacity: 0;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/download_scan_icon.svg?secret=ho0pv1" x-mcsrc="" class="dls__icon" x-mcsrcparsed="true">
+      <div class="content">
+        <div class="content__images">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_red.svg?secret=ho0pv1" x-mcsrc="" id="dls_mcafee_logo" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/seperator_line.svg?secret=ho0pv1" x-mcsrc="" class="seperator__line" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/webadvisor.svg?secret=ho0pv1" x-mcsrc="" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/close-outline.svg?secret=ho0pv1" x-mcsrc="" id="dls_close_icon" x-mcsrcparsed="true">
+        </div>
+        <p id="download_scan_popup_expanded_descriptions">Estamos analizando tu descarga. Te avisaremos si hay algún problema.</p>
+      </div>
+    </div>
+  </div>
+</div><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+.mc-interactive-balloon{position:absolute;right:-50px;bottom:8px;box-shadow:rgba(0,0,0,.12) 0px 0px 10px;height:40px;width:40px;background:#1671ee;border-radius:20px;display:flex;justify-content:center;align-items:center}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/interactive_balloon.css.map*/</style></template></div></body><app-ls-content ng-version="17.3.7"><template shadowrootmode="open"><!----><app-similar-tools _nghost-ng-c2697620354=""><!----><!----><!----></app-similar-tools><!----><!----><style>[_nghost-ng-c2697620354]{font-family:Open Sans,sans-serif;color:#121212}</style></template></app-ls-content></html>

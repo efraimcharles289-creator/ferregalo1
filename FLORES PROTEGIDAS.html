@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://fumifathy.github.io/flores-youlove-rk6ui/index1.html -->
+<html lang="es" class="translated-ltr" style="--wind: -8.95292437767174px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./FLORES PROTEGIDAS_files/main.css">
+    <link rel="icon" href="https://fumifathy.github.io/flores-youlove-rk6ui/img/flowers.png" type="image/x-icon">
+    <title>FLORES PROTEGIDAS</title>
+    <style>
+        /* Estilos para los puntitos amarillos */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #ffff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) translateX(0);
+            }
+            100% {
+                transform: translateY(100vh) translateX(30px);
+            }
+        }
+
+        .container {
+            position: relative;
+            overflow: hidden;
+        }
+
+       /* Aura morada gigante que cubre la página */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300vw;  /* Más ancho que la pantalla */
+    height: 170vh; /* Más alto que la pantalla */
+    background: radial-gradient(
+        circle,
+        rgba(138, 43, 226, 0.15) 0%,       /* Morado claro */
+        rgba(75, 0, 130, 0.1) 40%,        /* Índigo */
+        rgba(0, 0, 0, 0) 70%              /* Transparente */
+    );
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.7;
+    animation: aura-expand 8s infinite ease-in-out;
+    pointer-events: none; /* Para no interferir con clicks */
+}
+
+/* Efecto de expansión del aura */
+@keyframes aura-expand {
+    0% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.5;
+    }
+}
+
+/* Ajustar el z-index de las partículas para que no se superpongan mal */
+.particles {
+    z-index: 10;
+}
+.flowers {
+    position: relative;
+    z-index: 5; /* Las flores sobre el aura pero bajo las partículas */
+}
+
+/* Efecto de aura que sube y forma texto */
+.aura-text {
+    position: fixed;
+    top: 2%; /* Posicionado más arriba */
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    z-index: 20;
+    pointer-events: none;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.aura-text span {
+    display: inline-block;
+    color: #8a2be2; /* Morado */
+    text-shadow: 0 0 10px #8a2be2, 0 0 20px #8a2be2;
+    font-size: 32px; /* Texto más grande */
+    opacity: 0;
+    transform: translateY(20px);
+    margin: 5px 0;
+}
+
+/* Cursor parpadeante */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 32px;
+    background-color: #8a2be2;
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+
+/* Cambiar el color de las raíces (tallos) a verde */
+.flower__line {
+    background-color: #107b17  !important; /* Verde marino */
+    box-shadow: 0 0 5px #107b17 , 0 0 10px #107b17 !important;
+}
+
+
+
+/* Estilo hacker para el texto final */
+.final-message {
+    position: fixed;
+    top: 2%; /* Posicionado más arriba */
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    color: #8a2be2;
+    text-shadow: 0 0 15px #8a2be2;
+    opacity: 0;
+    z-index: 30;
+    pointer-events: none;
+    font-size: 32px; /* Texto más grande */
+    line-height: 1.6;
+    white-space: pre-line;
+    max-width: 90%;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.final-message.active {
+    color: red;
+    text-shadow: 
+        0 0 20px red, 
+        0 0 40px red, 
+        0 0 80px red,
+        0 0 100px red; 
+    animation: text-pulse 0.5s infinite alternate;
+}
+
+@keyframes text-pulse {
+    from {
+        text-shadow: 0 0 30px yellow, 0 0 50px yellow;
+    }
+    to {
+        text-shadow: 0 0 40px yellow, 0 0 70px yellow, 0 0 100px yellow; 
+    }
+}
+
+/* Modificaciones para la flor morada con pétalos rojos */
+.flower__leaf {
+    background-color: #0ca518 !important; /* Morado */
+    box-shadow: 0 0 10px #0ca518, 0 0 20px #0ca518 !important;
+}
+
+.flower__leaf::before {
+    background-color: #26b31f !important; /* Rojo */
+    box-shadow: 0 0 10px #4cb12d, 0 0 20px #0ea42c !important;
+}
+
+.flower__light {
+    background-color: yellow !important; /* Morado */
+    box-shadow: 0 0 5px yellow, 0 0 10px #ccea08 !important;
+}
+
+/* Aura que sube desde la flor */
+.flower-aura {
+    position: fixed; /* Cambiado a fixed para que cubra toda la pantalla */
+    bottom: -100vh; /* Comienza desde muy abajo (fuera de pantalla) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1200px; /* Más ancho */
+    height: 150vh; /* Muy alto para cubrir toda la pantalla */
+    background: linear-gradient(to top, 
+              rgba(238, 246, 7, 0.9) 0%,
+              rgba(211, 214, 12, 0.6) 30%,
+              rgba(139, 157, 5, 0.3) 60%,
+              transparent 90%);
+    border-radius: 50% 50% 0 0;
+    filter: blur(30px); /* Más difuminado */
+    z-index: 15;
+    opacity: 1; /* Siempre visible cuando está activa */
+    transition: bottom 1.5s ease-out; /* Aparece rápido */
+}
+
+    </style>
+<link type="text/css" rel="stylesheet" charset="UTF-8" href="./FLORES PROTEGIDAS_files/m=el_main_css"><style>[_nghost-ng-c2697620354]{font-family:Open Sans,sans-serif;color:#121212}</style></head>
+
+<body class="">
+    <!-- Elementos para los efectos de texto -->
+    <div class="aura-text" id="aura-text" style="opacity: 0; transition: opacity 1s ease-out;"><span style="opacity: 1; transform: translateY(0px);"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Mas hermosa que las flores eres tu mi amor, te amo ❤️</font></font></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="final-message active" id="final-message" style="opacity: 1; transition: opacity 1s ease-in;"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Mas hermosa que las flores eres tu mi amor, te amo ❤️</font></font></div>
+
+    <div class="night"></div>
+    <div class="particles" id="particles"><div class="particle" style="width: 2.37519px; height: 2.37519px; opacity: 0.310456; left: 0.919582vw; animation-delay: 1.83188s; animation-duration: 0.864806s; transform: rotate(6.17deg); --wind: -3.3511055856872884px;"></div><div class="particle" style="width: 2.29877px; height: 2.29877px; opacity: 0.385545; left: 3.10868vw; animation-delay: 1.65152s; animation-duration: 0.682755s; transform: rotate(-8.57906deg); --wind: 6.993744604465732px;"></div><div class="particle" style="width: 5.26634px; height: 5.26634px; opacity: 0.972348; left: 75.5271vw; animation-delay: 1.77101s; animation-duration: 0.982115s; transform: rotate(7.94244deg); --wind: 5.0902861938229815px;"></div><div class="particle" style="width: 4.99306px; height: 4.99306px; opacity: 0.623945; left: 73.3581vw; animation-delay: 1.68516s; animation-duration: 0.829164s; transform: rotate(-0.56371deg); --wind: -9.734178370681052px;"></div><div class="particle" style="width: 4.44461px; height: 4.44461px; opacity: 0.683113; left: 66.7153vw; animation-delay: 1.50162s; animation-duration: 0.655681s; transform: rotate(-5.48166deg); --wind: 8.049238015929333px;"></div><div class="particle" style="width: 5.99232px; height: 5.99232px; opacity: 0.842371; left: 48.038vw; animation-delay: 1.10377s; animation-duration: 0.705149s; transform: rotate(-6.73112deg); --wind: 6.525121844423147px;"></div><div class="particle" style="width: 4.2739px; height: 4.2739px; opacity: 0.645941; left: 26.1311vw; animation-delay: 1.49614s; animation-duration: 0.641876s; transform: rotate(4.23988deg); --wind: -9.462976314974693px;"></div><div class="particle" style="width: 4.47225px; height: 4.47225px; opacity: 0.898186; left: 96.7777vw; animation-delay: 1.18619s; animation-duration: 0.75498s; transform: rotate(4.9393deg); --wind: -7.280840779348969px;"></div><div class="particle" style="width: 4.90046px; height: 4.90046px; opacity: 0.324815; left: 21.3802vw; animation-delay: 1.10688s; animation-duration: 0.680572s; transform: rotate(-8.65757deg); --wind: 1.956403307063681px;"></div><div class="particle" style="width: 3.01679px; height: 3.01679px; opacity: 0.861058; left: 40.5499vw; animation-delay: 1.57596s; animation-duration: 0.532649s; transform: rotate(-9.59219deg); --wind: -0.3123505366699124px;"></div><div class="particle" style="width: 3.79117px; height: 3.79117px; opacity: 0.741747; left: 22.887vw; animation-delay: 0.718177s; animation-duration: 0.936114s; transform: rotate(-5.63957deg); --wind: -8.624635956675641px;"></div><div class="particle" style="width: 3.31958px; height: 3.31958px; opacity: 0.680399; left: 25.3035vw; animation-delay: 1.28287s; animation-duration: 0.855624s; transform: rotate(-3.30063deg); --wind: 6.164839855526726px;"></div><div class="particle" style="width: 3.83817px; height: 3.83817px; opacity: 0.978517; left: 76.4702vw; animation-delay: 0.509144s; animation-duration: 0.946681s; transform: rotate(9.10333deg); --wind: -7.27271215407006px;"></div><div class="particle" style="width: 4.54187px; height: 4.54187px; opacity: 0.517675; left: 46.9783vw; animation-delay: 1.48004s; animation-duration: 0.803296s; transform: rotate(-3.17939deg); --wind: -4.886289431771047px;"></div><div class="particle" style="width: 5.83324px; height: 5.83324px; opacity: 0.637604; left: 28.4292vw; animation-delay: 1.4807s; animation-duration: 0.534757s; transform: rotate(8.142deg); --wind: -5.911304038965373px;"></div><div class="particle" style="width: 3.3799px; height: 3.3799px; opacity: 0.798286; left: 95.9283vw; animation-delay: 1.54612s; animation-duration: 0.814956s; transform: rotate(-2.88576deg); --wind: 2.6598244615641793px;"></div><div class="particle" style="width: 2.34848px; height: 2.34848px; opacity: 0.861087; left: 20.4996vw; animation-delay: 1.10996s; animation-duration: 0.675142s; transform: rotate(-6.3294deg); --wind: -8.66986824264172px;"></div><div class="particle" style="width: 2.43704px; height: 2.43704px; opacity: 0.764018; left: 4.01687vw; animation-delay: 0.944674s; animation-duration: 0.834868s; transform: rotate(-3.4105deg); --wind: 1.9459407437173013px;"></div><div class="particle" style="width: 5.04312px; height: 5.04312px; opacity: 0.570328; left: 69.8616vw; animation-delay: 0.728062s; animation-duration: 0.833376s; transform: rotate(-1.46027deg); --wind: -8.610775156705039px;"></div><div class="particle" style="width: 5.59816px; height: 5.59816px; opacity: 0.415351; left: 6.25895vw; animation-delay: 1.84267s; animation-duration: 0.936523s; transform: rotate(5.13476deg); --wind: 1.114112475467536px;"></div><div class="particle" style="width: 2.45894px; height: 2.45894px; opacity: 0.571242; left: 43.9602vw; animation-delay: 1.03195s; animation-duration: 0.674288s; transform: rotate(-9.19143deg); --wind: 6.377928962859201px;"></div><div class="particle" style="width: 3.45286px; height: 3.45286px; opacity: 0.645575; left: 35.34vw; animation-delay: 1.99815s; animation-duration: 0.788796s; transform: rotate(-6.13057deg); --wind: 0.8876854655954158px;"></div><div class="particle" style="width: 5.84574px; height: 5.84574px; opacity: 0.370418; left: 33.5451vw; animation-delay: 0.497308s; animation-duration: 0.893738s; transform: rotate(-3.87238deg); --wind: -4.097661429340363px;"></div><div class="particle" style="width: 5.11056px; height: 5.11056px; opacity: 0.616765; left: 89.3334vw; animation-delay: 1.26762s; animation-duration: 0.773866s; transform: rotate(-4.01049deg); --wind: 3.0042655078828258px;"></div><div class="particle" style="width: 3.22534px; height: 3.22534px; opacity: 0.96411; left: 91.8503vw; animation-delay: 0.988104s; animation-duration: 0.571979s; transform: rotate(-1.83617deg); --wind: -7.222997643451599px;"></div><div class="particle" style="width: 5.79927px; height: 5.79927px; opacity: 0.752108; left: 22.6612vw; animation-delay: 1.85146s; animation-duration: 0.573132s; transform: rotate(4.27979deg); --wind: -8.095442631005675px;"></div><div class="particle" style="width: 4.00252px; height: 4.00252px; opacity: 0.533184; left: 91.7923vw; animation-delay: 1.48984s; animation-duration: 0.63354s; transform: rotate(-4.38284deg); --wind: -9.598362478978956px;"></div><div class="particle" style="width: 3.17154px; height: 3.17154px; opacity: 0.344491; left: 49.0513vw; animation-delay: 0.165692s; animation-duration: 0.594263s; transform: rotate(-1.67057deg); --wind: 9.989968542634653px;"></div><div class="particle" style="width: 3.26994px; height: 3.26994px; opacity: 0.657416; left: 52.3796vw; animation-delay: 0.455061s; animation-duration: 0.82139s; transform: rotate(-7.07162deg); --wind: -0.8816685160075757px;"></div><div class="particle" style="width: 2.39649px; height: 2.39649px; opacity: 0.979566; left: 86.9603vw; animation-delay: 1.47576s; animation-duration: 0.640463s; transform: rotate(4.43769deg); --wind: -0.6034486657593963px;"></div><div class="particle" style="width: 4.43072px; height: 4.43072px; opacity: 0.59259; left: 79.3976vw; animation-delay: 1.51185s; animation-duration: 0.783447s; transform: rotate(9.88532deg); --wind: 6.210090969160859px;"></div><div class="particle" style="width: 2.06551px; height: 2.06551px; opacity: 0.915473; left: 0.719916vw; animation-delay: 1.76438s; animation-duration: 0.958185s; transform: rotate(2.86585deg); --wind: -3.389460873849261px;"></div><div class="particle" style="width: 3.70373px; height: 3.70373px; opacity: 0.395575; left: 28.3072vw; animation-delay: 0.196961s; animation-duration: 0.580383s; transform: rotate(2.37436deg); --wind: -6.676770021599698px;"></div><div class="particle" style="width: 2.83045px; height: 2.83045px; opacity: 0.897397; left: 41.6056vw; animation-delay: 0.272224s; animation-duration: 0.998493s; transform: rotate(0.312496deg); --wind: -5.837420035372491px;"></div><div class="particle" style="width: 4.12707px; height: 4.12707px; opacity: 0.374192; left: 44.4557vw; animation-delay: 0.355264s; animation-duration: 0.663641s; transform: rotate(-3.27908deg); --wind: -4.968890593314432px;"></div><div class="particle" style="width: 2.67077px; height: 2.67077px; opacity: 0.49717; left: 6.85146vw; animation-delay: 0.379624s; animation-duration: 0.541054s; transform: rotate(5.55123deg); --wind: -0.9800421732814826px;"></div><div class="particle" style="width: 4.64931px; height: 4.64931px; opacity: 0.600101; left: 82.6329vw; animation-delay: 0.946068s; animation-duration: 0.665505s; transform: rotate(7.88261deg); --wind: -2.489612122327385px;"></div><div class="particle" style="width: 3.39363px; height: 3.39363px; opacity: 0.91524; left: 23.0325vw; animation-delay: 1.04103s; animation-duration: 0.528329s; transform: rotate(-1.03499deg); --wind: -5.820847125785522px;"></div><div class="particle" style="width: 5.14916px; height: 5.14916px; opacity: 0.460822; left: 25.5473vw; animation-delay: 1.38265s; animation-duration: 0.727089s; transform: rotate(1.82215deg); --wind: -8.966219028698102px;"></div><div class="particle" style="width: 3.87009px; height: 3.87009px; opacity: 0.461006; left: 78.4527vw; animation-delay: 1.71552s; animation-duration: 0.715026s; transform: rotate(-9.79109deg); --wind: 1.9610792410380675px;"></div><div class="particle" style="width: 2.32382px; height: 2.32382px; opacity: 0.674238; left: 67.9397vw; animation-delay: 1.84025s; animation-duration: 0.786385s; transform: rotate(-3.26105deg); --wind: 9.888058336162189px;"></div></div>
+    <div class="flowers">
+      <div class="flower flower--1"><div class="flower__leafs flower__leafs--1"><div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div><div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div><div class="flower__white-circle"></div><div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div><div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div><div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div><div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div></div><div class="flower__line"><div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div><div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div><div class="flower__line__leaf flower__line__leaf--5"></div><div class="flower__line__leaf flower__line__leaf--6"></div></div></div>
+      <div class="flower flower--2"><div class="flower__leafs flower__leafs--2"><div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div><div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div><div class="flower__white-circle"></div><div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div><div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div><div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div><div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div></div><div class="flower__line"><div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div><div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div></div></div>
+      <div class="flower flower--3"><div class="flower__leafs flower__leafs--3"><div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div><div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div><div class="flower__white-circle"></div><div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div><div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div><div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div><div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div></div><div class="flower__line"><div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div><div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div></div></div>
+      <div class="grow-ans" style="--d:1.2s"><div class="flower__g-long"><div class="flower__g-long__top"></div><div class="flower__g-long__bottom"></div></div></div>
+      <div class="growing-grass"><div class="flower__grass flower__grass--1"><div class="flower__grass--top"></div><div class="flower__grass--bottom"></div><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div></div>
+      <div class="growing-grass"><div class="flower__grass flower__grass--2"><div class="flower__grass--top"></div><div class="flower__grass--bottom"></div><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div></div>
+      <div class="grow-ans" style="--d:2.4s"><div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div></div>
+      <div class="grow-ans" style="--d:2.8s"><div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div></div>
+      <div class="grow-ans" style="--d:2.8s"><div class="flower__g-front"><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__line"></div></div></div>
+      <div class="grow-ans" style="--d:3.2s"><div class="flower__g-fr"><div class="leaf"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div></div></div>
+      <div class="long-g long-g--0"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--1"><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--2"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--3"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--4"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--5"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style--d:3s"=""><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--6"><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div></div>
+      <div class="long-g long-g--7"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="background-music" loop="">
+        <source src="audio.mp3" type="audio/mpeg"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        Tu navegador no soporta el elemento de audio.
+    </font></font></audio>
+    
+    <script>
+        // Iniciar todo automáticamente al cargar la página
+        window.addEventListener('load', function() {
+            const backgroundMusic = document.getElementById('background-music');
+            
+            // Reproducir música automáticamente
+            backgroundMusic.play().catch(error => {
+                console.log('Reproducción automática prevenida:', error);
+                // En caso de que falle la reproducción automática, mostrar un mensaje
+                alert('Por favor, haz clic en cualquier parte de la página para iniciar la música');
+                document.body.addEventListener('click', function() {
+                    backgroundMusic.play();
+                }, { once: true });
+            });
+            
+            // Iniciar las partículas después de 3 segundos
+            setTimeout(startParticles, 3000);
+            
+            // Iniciar la secuencia de efectos después de 8 segundos
+            setTimeout(startEffectsSequence, 8000);
+        });
+
+        // Código para las partículas amarillas
+        let PARTICLE_INTENSITY = 50;
+        let PARTICLE_SPAWN_RATE = 500;
+        const PARTICLE_SPEED = 0.5; // Más lento que la lluvia
+        const WIND_INTENSITY = 20; // Menos viento que para la lluvia
+        let particleInterval;
+
+        function startParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < PARTICLE_INTENSITY; i++) {
+                createParticle();
+            }
+            let intensityIncreaseInterval = setInterval(() => {
+                PARTICLE_INTENSITY += 20;
+                PARTICLE_SPAWN_RATE = Math.max(40, PARTICLE_SPAWN_RATE - 30);
+                for (let i = 0; i < 10; i++) {
+                    createParticle();
+                }
+                if (PARTICLE_INTENSITY > 400 && PARTICLE_SPAWN_RATE <= 50) {
+                    clearInterval(intensityIncreaseInterval);
+                    PARTICLE_INTENSITY = 600;
+                    PARTICLE_SPAWN_RATE = 40;
+                    clearInterval(particleInterval);
+                    particleInterval = setInterval(createParticle, PARTICLE_SPAWN_RATE);
+                } else if (!particleInterval) {
+                    particleInterval = setInterval(createParticle, PARTICLE_SPAWN_RATE);
+                }
+            }, 1000);
+            setInterval(() => {
+                const wind = (Math.random() * WIND_INTENSITY * 2) - WIND_INTENSITY;
+                document.documentElement.style.setProperty('--wind', `${wind}px`);
+            }, 2000);
+        }
+
+        function createParticle() {
+            const particles = document.getElementById('particles');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Tamaño aleatorio entre 2px y 6px
+            const size = Math.random() * 4 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Opacidad aleatoria
+            const opacity = Math.random() * 0.7 + 0.3;
+            particle.style.opacity = opacity;
+            
+            // Posición aleatoria
+            const left = Math.random() * 100;
+            
+            // Duración aleatoria (más lenta que la lluvia)
+            const duration = Math.random() * PARTICLE_SPEED + PARTICLE_SPEED;
+            
+            // Retraso aleatorio
+            const delay = Math.random() * 2;
+            
+            // Inclinación aleatoria
+            const tilt = (Math.random() * 20) - 10;
+            
+            // Viento aleatorio
+            const wind = (Math.random() * WIND_INTENSITY) - (WIND_INTENSITY / 2);
+            
+            particle.style.left = left + 'vw';
+            particle.style.animationDelay = delay + 's';
+            particle.style.animationDuration = duration + 's';
+            particle.style.transform = `rotate(${tilt}deg)`;
+            particle.style.setProperty('--wind', `${wind}px`);
+            
+            particles.appendChild(particle);
+            
+            // Eliminar la partícula después de que termine la animación
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, (duration + delay) * 1000);
+        }
+        
+        // Efectos de aura y texto
+        function startEffectsSequence() {
+            // Crear aura que sube desde la flor
+            const flower = document.querySelector('.flower--1');
+            const aura = document.createElement('div');
+            aura.className = 'flower-aura';
+            document.body.appendChild(aura);
+            
+            // Animación del aura
+            aura.style.opacity = '1';
+            aura.style.height = '0';
+            aura.style.transition = 'height 8s ease-out, opacity 8s ease-out';
+            
+            setTimeout(() => {
+              aura.style.bottom = '0';
+            }, 50);
+            // Mostrar texto con efecto hacker
+            setTimeout(() => {
+                showHackerText();
+            }, 2000);
+            
+            // Eliminar el aura después de la animación
+            setTimeout(() => {
+                aura.style.opacity = '0';
+                setTimeout(() => {
+                    aura.remove();
+                }, 1000);
+            }, 8000);
+        }
+        
+        function showHackerText() {
+            const message = "Mas hermosa que las flores eres tu mi amor, te amo ❤️";
+            const auraText = document.getElementById('aura-text');
+            const finalMessage = document.getElementById('final-message');
+            
+            // Mostrar el contenedor de texto
+            auraText.style.opacity = '1';
+            
+            // Crear cursor inicial
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            auraText.appendChild(cursor);
+            
+            // Dividir el mensaje en caracteres para un efecto de escritura más lento
+            const characters = message.split('');
+            let currentIndex = 0;
+            
+            // Función para mostrar caracteres uno por uno
+            function showNextCharacter() {
+                if (currentIndex < characters.length) {
+                    // Si es el primer carácter o el anterior era un espacio, crear un nuevo span
+                    if (currentIndex === 0 || characters[currentIndex-1] === ' ') {
+                        const wordSpan = document.createElement('span');
+                        auraText.insertBefore(wordSpan, cursor);
+                    }
+                    
+                    // Agregar el carácter actual al último span
+                    const lastSpan = auraText.querySelector('span:not(.cursor)');
+                    lastSpan.textContent += characters[currentIndex];
+                    
+                    // Animación de entrada
+                    setTimeout(() => {
+                        lastSpan.style.opacity = '1';
+                        lastSpan.style.transform = 'translateY(0)';
+                    }, 50);
+                    
+                    currentIndex++;
+                    
+                    // Mostrar siguiente carácter después de un retraso mayor (más lento)
+                    setTimeout(showNextCharacter, 150)+2000; // Más lento que antes (150ms por carácter)
+                } else {
+                    // Todos los caracteres mostrados, eliminar cursor
+                    cursor.remove();
+                    
+                    // Transición al mensaje final
+                    setTimeout(() => {
+                        auraText.style.opacity = '0';
+                        auraText.style.transition = 'opacity 1s ease-out';
+                        
+                        setTimeout(() => {
+                            finalMessage.textContent = message;
+                            finalMessage.style.opacity = '1';
+                            finalMessage.style.transition = 'opacity 1s ease-in';
+                            
+                            // Cambiar a rojo brillante después de 3 segundos
+                            setTimeout(() => {
+                                finalMessage.classList.add('active');
+                            }, 3000);
+                        }, 1000);
+                    }, 2000);
+                }
+            }
+            
+            // Iniciar la secuencia
+            showNextCharacter();
+        }
+    </script>
+    <script src="./FLORES PROTEGIDAS_files/main.js.descarga"></script><div id="goog-gt-tt" class="VIpgJd-yAWNEb-L7lbkb skiptranslate" style="border-radius: 12px; margin: 0 0 0 -23px; padding: 0; font-family: &#39;Google Sans&#39;, Arial, sans-serif;" data-id=""><div id="goog-gt-vt" class="VIpgJd-yAWNEb-hvhgNd"><div class="VIpgJd-yAWNEb-hvhgNd-Ud7fr"><img src="./FLORES PROTEGIDAS_files/24px.svg" width="24" height="24" alt=""><div class=" VIpgJd-yAWNEb-hvhgNd-IuizWc-i3jM8c " dir="ltr">Texto original</div></div><div class="VIpgJd-yAWNEb-hvhgNd-k77Iif"><div id="goog-gt-original-text" class="VIpgJd-yAWNEb-nVMfcd-fmcmS VIpgJd-yAWNEb-hvhgNd-axAV1"></div></div><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid ltr"><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid-B7I4Od ltr" dir="ltr"><div class="VIpgJd-yAWNEb-hvhgNd-UTujCb">Valora esta traducción</div><div class="VIpgJd-yAWNEb-hvhgNd-eO9mKe">Tu opinión servirá para ayudar a mejorar el Traductor de Google</div></div><div class="VIpgJd-yAWNEb-hvhgNd-xgov5 ltr"><button id="goog-gt-thumbUpButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Buena traducción" aria-label="Buena traducción" aria-pressed="false"><span id="goog-gt-thumbUpIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7H2v13h16c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM7 18H4V9h3v9zm14-7l-3 7H9V8l4.34-4.34L12 9h9v2z"></path></svg></span><span id="goog-gt-thumbUpIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7v13h11c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM5 7H1v13h4V7z"></path></svg></span></button><button id="goog-gt-thumbDownButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Mala traducción" aria-label="Mala traducción" aria-pressed="false"><span id="goog-gt-thumbDownIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7h5V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zM17 6h3v9h-3V6zM3 13l3-7h9v10l-4.34 4.34L12 15H3v-2z"></path></svg></span><span id="goog-gt-thumbDownIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zm16 0h4V4h-4v13z"></path></svg></span></button></div></div><div id="goog-gt-votingHiddenPane" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><form id="goog-gt-votingForm" action="https://translate.googleapis.com/translate_voting?client=te_lib" method="post" target="votingFrame" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><input type="text" name="sl" id="goog-gt-votingInputSrcLang"><input type="text" name="tl" id="goog-gt-votingInputTrgLang"><input type="text" name="query" id="goog-gt-votingInputSrcText"><input type="text" name="gtrans" id="goog-gt-votingInputTrgText"><input type="text" name="vote" id="goog-gt-votingInputVote"></form><iframe name="votingFrame" frameborder="0" src="./FLORES PROTEGIDAS_files/saved_resource.html"></iframe></div></div></div>
+
+<div style="color-scheme: unset; forced-color-adjust: unset; mask: unset; math-depth: unset; position: absolute; position-anchor: unset; text-size-adjust: unset; appearance: unset; color: unset; font: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-start-end-radius: unset; border-start-start-radius: unset; bottom: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; column-rule: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cursor: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; float: unset; flood-color: unset; flood-opacity: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interpolate-size: unset; isolation: unset; left: 0px; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; marker: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; right: unset; rotate: unset; ruby-align: unset; ruby-position: unset; rx: unset; ry: unset; scale: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-indent: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; top: 0px; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset;"><div style="color-scheme: unset; forced-color-adjust: unset; mask: unset; math-depth: unset; position: absolute; position-anchor: unset; text-size-adjust: unset; appearance: unset; color: unset; font: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-start-end-radius: unset; border-start-start-radius: unset; bottom: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; column-rule: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cursor: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; float: unset; flood-color: unset; flood-opacity: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interpolate-size: unset; isolation: unset; left: 0px; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; marker: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; right: unset; rotate: unset; ruby-align: unset; ruby-position: unset; rx: unset; ry: unset; scale: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-indent: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; top: 0px; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset;"><template shadowrootmode="closed"><link rel="stylesheet" href="chrome-extension://gbefmodhlophhakmoecijeppjblibmie/contentscript.css"></template></div></div><div at-magnifier-wrapper=""><div class="at-theme-light"><div class="at-base notranslate" translate="no"><div class="EuwGd" style="top: 0px; left: 0px;"></div></div></div></div></body><app-ls-content ng-version="17.3.7"><template shadowrootmode="open"><!----><app-similar-tools _nghost-ng-c2697620354=""><!----><!----><!----></app-similar-tools><!----><!----><style>[_nghost-ng-c2697620354]{font-family:Open Sans,sans-serif;color:#121212}</style></template></app-ls-content></html>
